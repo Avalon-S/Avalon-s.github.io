@@ -79,7 +79,7 @@
     <div class="g12">
       <header class="band">
         <span class="no">02</span><h2>Selected Works</h2><span class="ln"></span>
-        <span class="ct mono" data-pub-count>12 of 12</span>
+        <span class="ct mono" data-pub-count>13 of 13</span>
       </header>
 
       <div class="chips" role="group" aria-label="Filter publications by research area">
@@ -229,6 +229,39 @@
         <li data-area="remote">
           <div class="no">05</div>
           <div>
+            <h3>HeightProg: Typed Programs over Frozen Sensors for Metric 3D Question Answering on Aerial Images</h3>
+            <p class="tldr">Vision&ndash;language models cannot read height off an aerial image. HeightProg <em>measures</em> it with two frozen sensors and computes the answer in a typed program, with the type system marking which answers do not depend on the height scale: <b>74.6%</b> on Geo3DVQA without any training, 25 points above the published fine-tuned model. Ships with AltiBench, 2,889 questions whose answers come from airborne LiDAR.</p>
+            <p class="who"><b>Yuhang Jiang</b>, Guohui Deng, Zhongwen Hu, Nan Wang, Jian Ma</p>
+            <p class="lk mono">
+              <a href="https://avalon-s.github.io/HeightProg/">Project page</a>
+              <a href="https://arxiv.org/abs/2611.38730">arXiv</a>
+              <a href="https://github.com/Avalon-S/HeightProg">Code</a>
+              <a href="https://huggingface.co/datasets/Avalon-S/AltiBench">AltiBench</a>
+            </p>
+            <details class="more">
+              <summary>Abstract &amp; figures</summary>
+              <div class="abs">
+                <p><span class="lbl">Abstract</span>Many questions about aerial images ask for metric 3D quantities that the pixels do not show directly, such as the height of buildings, which of several areas lies lowest or whether two points can see each other. Current methods let vision&ndash;language models (VLMs) answer from the image. On Geo3DVQA they answer at most 57% of the questions correctly, even after fine-tuning on 100K questions from the same region, and their errors cannot be traced to perception or to reasoning. Monocular height estimators provide metric layers, but their scale error changes from tile to tile. We present HeightProg, a training-free system that separates measurement from reasoning. Two frozen sensors, a monocular height estimator and a public 30 m elevation model, turn the image into metric layers. A 4B language model that never sees the image compiles each question into a typed program, which a deterministic executor runs on the layers. Borrowing from dimensional analysis, the type system marks, before execution, the answers that do not depend on the height scale. Because some existing benchmarks use answers written or judged by language models, which makes errors hard to attribute, we build AltiBench, with 2,889 questions on 120 one-kilometre tiles in Switzerland and France. Each question states how its quantity is defined, and a script computes the answers from airborne LiDAR and national topographic maps. Given the measurements, GPT-6.1 Terra rises from 60.2% to 74.2% on AltiBench, so access to measurements is a major bottleneck. HeightProg reaches 74.6% on Geo3DVQA, 25 points above the published fine-tuned model, and 72.6% on AltiBench, 10 points above the best image-only VLM and 13 to 16 points above free-form visual programs over the same sensors.</p>
+                <div class="gallery">
+                  <figure>
+                    <img src="pub_assets/heightprog_teaser.jpg" alt="An aerial tile with four candidate regions, where a typed program over measured height layers picks the region with the greatest building volume while image-only models pick a wrong one" loading="lazy" />
+                    <figcaption><span class="fno">Fig. 01</span><b>HeightProg on a volume question from AltiBench.</b> The language model sees only the question, and its typed program runs on metric layers from frozen sensors. GPT-6.1 Terra and Gemini 3.8 Flash judge from appearance and choose region B, a cluster of small houses, over D, whose two buildings are four times as tall.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="pub_assets/heightprog_compare.jpg" alt="Four aerial question-answer examples comparing HeightProg against an image-only frontier model" loading="lazy" />
+                    <figcaption><span class="fno">Fig. 02</span><b>Answers on four AltiBench test questions.</b> HeightProg answers the left three correctly and GPT-6.1 Terra on the image does not. On the right, the program is the defined one, but the height sensor underestimates the trees. Coordinates in the questions are shown as [box] and [point] and drawn in yellow.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div class="at mono"><span class="v">Preprint</span>arXiv</div>
+        </li>
+
+        <!-- 06 -->
+        <li data-area="remote">
+          <div class="no">06</div>
+          <div>
             <h3>GeoScope: Training-Free Program Execution beyond the Counting Horizon for Ultra-High-Resolution Remote Sensing Question Answering</h3>
             <p class="tldr">Frozen VLMs undercount aerial objects past a measurable <em>counting horizon</em> &mdash; about five objects per view &mdash; that narrows as the view grows. GeoScope splits views by that measured limit rather than a fixed grid, and computes directions from the grounded boxes: training-free, <b>+16.3</b> points on XLRS-Bench regional counting.</p>
             <p class="who">Guohui Deng*&dagger;, <b>Yuhang Jiang</b>&dagger;, Chengjun Wang, Zhongwen Hu, Zhaocong Wu, Linsheng Huang, Jinling Zhao, Chao Ruan, Miaozhong Xu, Chi Chen</p>
@@ -256,9 +289,9 @@
           <div class="at mono"><span class="v">Preprint</span>arXiv</div>
         </li>
 
-        <!-- 06 -->
+        <!-- 07 -->
         <li data-area="memory">
-          <div class="no">06</div>
+          <div class="no">07</div>
           <div>
             <h3>Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents</h3>
             <p class="tldr">Between retrieving a memory and answering from it sits a stage evaluations never isolate: <em>delivery</em> &mdash; what of the retrieved memory reaches the model, and in what form. With the retrieved set held fixed, delivering the original pixels is worth <b>+13.87</b> points while making retrieval perfect adds <b>2.31</b>. DeliverMem trains nothing and leads both benchmarks from one fixed configuration.</p>
@@ -287,9 +320,9 @@
           <div class="at mono"><span class="v">Preprint</span>arXiv</div>
         </li>
 
-        <!-- 07 -->
+        <!-- 08 -->
         <li data-area="adversarial">
-          <div class="no">07</div>
+          <div class="no">08</div>
           <div>
             <h3>Median Temporal Ensembling: Training-Free Robust Aggregation for Action-Chunked Visuomotor Policies</h3>
             <p class="tldr">Temporal ensembling blends the overlapping predictions of an action-chunked policy with a weighted mean, whose breakdown point is <b>0</b> &mdash; one corrupted prediction moves it without bound. Taking the coordinate-wise <em>median</em> of the same predictions is a one-line change that needs no retraining: never worse across <b>25</b> settings and significantly better in <b>15</b>.</p>
@@ -319,9 +352,9 @@
           <div class="at mono"><span class="v">Preprint</span>arXiv</div>
         </li>
 
-        <!-- 08 -->
+        <!-- 09 -->
         <li data-area="mechinterp">
-          <div class="no">08</div>
+          <div class="no">09</div>
           <div>
             <h3>Refit the Probe: Single-Direction Ablation Is Not a Necessity Test</h3>
             <p class="tldr">Ablating the direction a probe found does not remove what the probe read &mdash; a refitted probe recovers its accuracy &mdash; so <b>neither a large task drop nor a near-zero one settles necessity</b>.</p>
@@ -343,9 +376,9 @@
           <div class="at mono"><span class="v">Preprint</span>arXiv</div>
         </li>
 
-        <!-- 09 -->
+        <!-- 10 -->
         <li data-area="mechinterp">
-          <div class="no">09</div>
+          <div class="no">10</div>
           <div>
             <h3>A Circuit, Not The Circuit: Non-Unique Causal Localisation of the Mamba-2 State Sink</h3>
             <p class="tldr">A probe&rsquo;s top units are routinely called <em>the</em> circuit. In Mamba-2 a <b>near-disjoint</b> head set matches their ablation effect &mdash; probing localises where state is linearly available, not where the computation is bottlenecked.</p>
@@ -373,9 +406,9 @@
           <div class="at mono"><span class="v">Preprint</span>arXiv</div>
         </li>
 
-        <!-- 10 -->
+        <!-- 11 -->
         <li data-area="others">
-          <div class="no">10</div>
+          <div class="no">11</div>
           <div>
             <h3>CL-RAG: A Closed-Loop Multimodal Retrieval-Augmented Generation Architecture for Robust Human-Robot Control Interaction</h3>
             <p class="who">Bowen Zhang, <b>Yuhang Jiang</b>, Lingxiang Hu, Dun Li, Qianqian Hu*</p>
@@ -386,9 +419,9 @@
           <div class="at mono"><span class="v">WRC SARA 2025</span>Oral</div>
         </li>
 
-        <!-- 11 -->
+        <!-- 12 -->
         <li data-area="others">
-          <div class="no">11</div>
+          <div class="no">12</div>
           <div>
             <h3>Improved lightweight identification of agricultural diseases based on MobileNetV3</h3>
             <p class="who"><b>Yuhang Jiang</b>*, Wenping Tong</p>
@@ -401,9 +434,9 @@
           <div class="at mono"><span class="v">CAIBDA 2022</span>Oral</div>
         </li>
 
-        <!-- 12 -->
+        <!-- 13 -->
         <li data-area="others">
-          <div class="no">12</div>
+          <div class="no">13</div>
           <div>
             <h3>Intelligent contract software for agricultural insurance compensation</h3>
             <p class="who">Software copyright &mdash; registration 2022SR1568111</p>
