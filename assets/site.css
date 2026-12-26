@@ -493,6 +493,7 @@ footer .c b{color:var(--accent); font-weight:500}
     width:30px; pointer-events:none;
     background:linear-gradient(to right,transparent,var(--paper))}
   .sheet{margin-left:0}
+  section{scroll-margin-top:calc(var(--topbar) + 24px)}
   /* drop the rules and let the label wrap — nowrap was forcing overflow */
   .dim-line{display:block; padding-left:12px; border-left:2px solid var(--accent)}
   .dim-line .cap,.dim-line .ln{display:none}
@@ -506,6 +507,14 @@ footer .c b{color:var(--accent); font-weight:500}
   .card{flex-basis:100%; border-right:none}
   .pubs .at{text-align:left}
   footer .a,footer .b,footer .c{grid-column:1 / -1; text-align:left; padding-bottom:14px}
+}
+@media(max-width:600px){
+  .band{gap:10px}
+  .band h2{flex:0 1 auto; overflow-wrap:anywhere}
+  .band .ln{display:none}
+  .band .ct,.cardnav{margin-left:auto}
+  #work .band .ct{display:none}
+  .wordmark h1{font-size:min(46px,13vw)}
 }
 /* short screens: the vertical rail must show every item without scrolling */
 @media(max-height:860px){
